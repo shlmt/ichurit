@@ -1,6 +1,5 @@
 import { DataTable } from "primereact/datatable"
 import { useEffect, useRef } from "react"
-import "react-jewish-datepicker/dist/index.css"
 import { Column } from "primereact/column"
 import { useGetGoodStudentsQuery } from '../../features/late/lateApiSlice'
 import { Button } from "primereact/button"

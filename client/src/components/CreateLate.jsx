@@ -3,8 +3,6 @@ import { useGetAllStudentsQuery } from '../features/student/studentApiSlice'
 import { useAddLateMutation } from '../features/late/lateApiSlice'
 import { AutoComplete } from "primereact/autocomplete"
 import { SelectButton } from 'primereact/selectbutton'
-import { ReactJewishDatePicker } from "react-jewish-datepicker"
-import "react-jewish-datepicker/dist/index.css"
 import { toJewishDate, formatJewishDateInHebrew } from "jewish-date"
 import { Card } from 'primereact/card'
 import { Button } from 'primereact/button'
@@ -146,9 +144,16 @@ const CreateLate = () => {
             <br />
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: "center" }}>
                 <div className="flex justify-content-center" style={{ width: '25%', minWidth: '200px', fontSize: "20px", color: 'GrayText', marginLeft: 'auto', marginRight: 'auto' }}>
-                    <ReactJewishDatePicker style={{ minHeight: '25px', border: '1px solid #d8dee9' }} value={date} isHebrew
-                        onClick={(day) => setDate(day.date)} canSelect={(day) => day.date <= new Date().setHours(23)} />
-                </div></div>
+                    <Calendar
+                        value={date}
+                        onChange={(e) => setDate(e.value)}
+                        dateFormat="dd/mm/yy"
+                        maxDate={new Date()}
+                        showIcon
+                        placeholder="תאריך"
+                    />
+                </div>
+            </div>
             {lateVal != "חיסור" && <><br />
                 <div className="flex justify-content-center" style={{ fontSize: "20px", color: 'GrayText' }}>
                     <div className="flex-auto">

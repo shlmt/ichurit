@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { Button } from "primereact/button"
 import { Card } from "primereact/card"
 import { AutoComplete } from "primereact/autocomplete"
-import { ReactJewishDatePicker, BasicJewishDay } from "react-jewish-datepicker"
-import "react-jewish-datepicker/dist/index.css"
+import { Calendar } from "primereact/calendar"
 import { useGetAllClassesQuery } from "../../features/class/classApiSlice"
 import LatesOfClassReport from "./LatesOfClassReport"
 import { Toast } from "primereact/toast"
@@ -47,8 +46,7 @@ const LatesOfClassReportFilter = () => {
         )
     }
 
-    const [startDate, setStartDate] = useState()
-    const [endDate, setEndDate] = useState()
+    const [dates, setDates] = useState(null)
 
     const [filter, setFilter] = useState()
     const [show, setShow] = useState(false)
@@ -56,15 +54,15 @@ const LatesOfClassReportFilter = () => {
     const toast = useRef(null)
 
     const handleSubmit = () => {
-        if (startDate && endDate && selectedClass) {
+        if (dates && dates[0] && dates[1] && selectedClass) {
             let id = selectedClass._id
-            let start = new Date(startDate.setHours(0, 0, 0))
-            let end = new Date(endDate.setHours(23, 59, 59))
+            let start = new Date(new Date(dates[0]).setHours(0, 0, 0))
+            let end = new Date(new Date(dates[1]).setHours(23, 59, 59))
             setFilter({ startDate: start, endDate: end, id })
             setShow(true)
         }
         else {
-            if (!startDate || !endDate) toast.current.show({ severity: 'error', summary: 'חסר שדה חובה', detail: 'חובה לבחור טווח תאריכים', life: 3000 })
+            if (!dates || !dates[0] || !dates[1]) toast.current.show({ severity: 'error', summary: 'חסר שדה חובה', detail: 'חובה לבחור טווח תאריכים', life: 3000 })
             if (!selectedClass) toast.current.show({ severity: 'error', summary: 'חסר שדה חובה', detail: 'חובה לבחור כיתה', life: 3000 })
         }
     }
@@ -94,11 +92,15 @@ const LatesOfClassReportFilter = () => {
                     />
                 </div>
                 <div className="flex justify-content-center" style={{ width: '250px', fontSize: "20px", color: 'GrayText', marginLeft: '10px', marginBottom: '10px' }}>
-                    <ReactJewishDatePicker
-                        isHebrew
-                        isRange={true}
-                        canSelect={(day) => day.date <= new Date().setHours(23)}
-                        onClick={(startDay, endDay) => { setStartDate(startDay.date); setEndDate(endDay.date) }}
+                    <Calendar
+                        value={dates}
+                        onChange={(e) => setDates(e.value)}
+                        selectionMode="range"
+                        readOnlyInput
+                        dateFormat="dd/mm/yy"
+                        maxDate={new Date()}
+                        showIcon
+                        placeholder="טווח תאריכים"
                     />
                 </div>
                 <Button icon="pi pi-check" aria-label="Filter" onClick={handleSubmit} style={{ height: '2rem', marginBottom: '10px' }} label="&nbsp;סנן" />

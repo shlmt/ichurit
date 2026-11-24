@@ -1,7 +1,6 @@
 import { useGetLatesForMarksQuery } from "../../features/late/lateApiSlice"
 import { DataTable } from "primereact/datatable"
 import { useEffect, useRef } from "react"
-import "react-jewish-datepicker/dist/index.css"
 import { Column } from "primereact/column"
 import { Button } from "primereact/button"
 import { Toolbar } from "primereact/toolbar"
