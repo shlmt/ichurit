@@ -4,7 +4,7 @@ import LatesForMarks from "./LatesForMarks"
 import { Card } from "primereact/card"
 import { AutoComplete } from "primereact/autocomplete"
 import { Button } from "primereact/button"
-import { Calendar } from "primereact/calendar"
+import HebrewCalendar from "../HebrewCalendar"
 import { Toast } from "primereact/toast"
 
 const LatesForMarksFilter = () => {
@@ -91,15 +91,13 @@ const LatesForMarksFilter = () => {
                         />
                     </div>
                     <div className="flex justify-content-center" style={{ width: '250px', fontSize: "20px", color: 'GrayText', marginLeft: '10px' }}>
-                        <Calendar
+                        <HebrewCalendar
                             value={dates}
                             onChange={(e) => setDates(e.value)}
                             selectionMode="range"
                             readOnlyInput
-                            dateFormat="dd/mm/yy"
                             maxDate={new Date()}
                             showIcon
-                            placeholder="טווח תאריכים"
                         />
                     </div>
                     <Button icon="pi pi-check" aria-label="Filter" onClick={handleSubmit} style={{ height: '2rem' }} label="&nbsp;סנן" />

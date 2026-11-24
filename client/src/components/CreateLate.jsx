@@ -9,6 +9,7 @@ import { Button } from 'primereact/button'
 import { InputTextarea } from "primereact/inputtextarea"
 import { Toast } from 'primereact/toast'
 import { Calendar } from 'primereact/calendar'
+import HebrewCalendar from './HebrewCalendar'
 
 const CreateLate = () => {
 
@@ -144,13 +145,11 @@ const CreateLate = () => {
             <br />
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: "center" }}>
                 <div className="flex justify-content-center" style={{ width: '25%', minWidth: '200px', fontSize: "20px", color: 'GrayText', marginLeft: 'auto', marginRight: 'auto' }}>
-                    <Calendar
+                    <HebrewCalendar
                         value={date}
                         onChange={(e) => setDate(e.value)}
-                        dateFormat="dd/mm/yy"
                         maxDate={new Date()}
                         showIcon
-                        placeholder="תאריך"
                     />
                 </div>
             </div>

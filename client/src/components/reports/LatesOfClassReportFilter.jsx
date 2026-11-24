@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react"
 import { Button } from "primereact/button"
 import { Card } from "primereact/card"
 import { AutoComplete } from "primereact/autocomplete"
-import { Calendar } from "primereact/calendar"
+import HebrewCalendar from "../HebrewCalendar"
 import { useGetAllClassesQuery } from "../../features/class/classApiSlice"
 import LatesOfClassReport from "./LatesOfClassReport"
 import { Toast } from "primereact/toast"
@@ -92,15 +92,13 @@ const LatesOfClassReportFilter = () => {
                     />
                 </div>
                 <div className="flex justify-content-center" style={{ width: '250px', fontSize: "20px", color: 'GrayText', marginLeft: '10px', marginBottom: '10px' }}>
-                    <Calendar
+                    <HebrewCalendar
                         value={dates}
                         onChange={(e) => setDates(e.value)}
                         selectionMode="range"
                         readOnlyInput
-                        dateFormat="dd/mm/yy"
                         maxDate={new Date()}
                         showIcon
-                        placeholder="טווח תאריכים"
                     />
                 </div>
                 <Button icon="pi pi-check" aria-label="Filter" onClick={handleSubmit} style={{ height: '2rem', marginBottom: '10px' }} label="&nbsp;סנן" />

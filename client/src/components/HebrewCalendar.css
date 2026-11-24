@@ -1,0 +1,128 @@
+.hebrew-calendar-panel {
+  direction: rtl;
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  z-index: 1000;
+  min-width: 17rem;
+  padding: 0.25rem;
+  color: var(--text-color);
+  background: var(--surface-overlay);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--border-radius, 4px);
+  box-shadow: var(--overlay-modal-shadow, 0 2px 12px rgba(0, 0, 0, 0.15));
+}
+
+.hebrew-calendar {
+  position: relative;
+  width: 100%;
+}
+
+.hebrew-calendar .p-inputtext {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: right;
+}
+
+.hebrew-calendar .p-datepicker-trigger {
+  flex: 0 0 auto;
+}
+
+.hebrew-calendar-panel .hebrew-calendar-header {
+  direction: rtl;
+  justify-content: space-between;
+}
+
+.hebrew-calendar-panel .p-datepicker-title {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 0.4rem;
+  direction: rtl;
+}
+
+.hebrew-calendar.p-calendar-w-btn-right .p-inputtext {
+  border-radius: 0 var(--border-radius, 4px) var(--border-radius, 4px) 0;
+}
+
+.hebrew-calendar.p-calendar-w-btn-right .p-datepicker-trigger {
+  border-radius: var(--border-radius, 4px) 0 0 var(--border-radius, 4px);
+}
+
+.hebrew-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+}
+
+.hebrew-calendar-weekdays {
+  padding: 0.35rem 0 0.2rem;
+  color: var(--text-color-secondary);
+  font-weight: 600;
+}
+
+.hebrew-calendar-days {
+  direction: rtl;
+  grid-auto-rows: 2.5rem;
+  align-items: center;
+}
+
+.hebrew-calendar-day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  justify-self: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--border-radius, 4px);
+  color: var(--text-color);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.hebrew-calendar-day:not(:disabled):hover,
+.hebrew-calendar-day.hebrew-calendar-in-range {
+  background: var(--highlight-bg);
+  color: var(--highlight-text-color);
+}
+
+.hebrew-calendar-day.p-highlight {
+  background: var(--primary-color);
+  color: var(--primary-color-text, #fff);
+}
+
+.hebrew-calendar-day.p-today:not(.p-highlight) {
+  border: 1px solid var(--primary-color);
+}
+
+.hebrew-calendar-day:disabled {
+  color: var(--text-color-secondary);
+  opacity: 0.45;
+  cursor: default;
+}
+
+.hebrew-calendar-day:focus-visible {
+  outline: 0 none;
+  box-shadow: var(--focus-ring);
+}
+
+.hebrew-calendar-panel .hebrew-calendar-month-title,
+.hebrew-calendar-panel .hebrew-calendar-year-title {
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .hebrew-calendar-panel {
+    min-width: min(17rem, calc(100vw - 2rem));
+  }
+}
+
+.hebrew-calendar-range-preview {
+  background: var(--highlight-bg);
+  color: var(--highlight-text-color);
+  border-radius: var(--border-radius, 4px);
+}

@@ -3,7 +3,7 @@ import { Card } from "primereact/card"
 import { InputNumber } from "primereact/inputnumber"
 import { useRef, useState } from "react"
 import { Toast } from 'primereact/toast'
-import { Calendar } from "primereact/calendar"
+import HebrewCalendar from "../HebrewCalendar"
 import ExcellentReport from "./ExcellentReport"
 
 const ExcellentReportFilter = () => {
@@ -32,15 +32,13 @@ const ExcellentReportFilter = () => {
             <Card title='דו"ח מצטיינות' style={{ maxWidth: '50%', marginRight: '25%' }}>
                 <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: "center" }}>
                     <div className="flex justify-content-center" style={{ width: '250px', fontSize: "20px", color: 'GrayText' }}>
-                        <Calendar
+                        <HebrewCalendar
                             value={dates}
                             onChange={(e) => setDates(e.value)}
                             selectionMode="range"
                             readOnlyInput
-                            dateFormat="dd/mm/yy"
                             maxDate={new Date()}
                             showIcon
-                            placeholder="טווח תאריכים"
                         />
                     </div>
                     <div style={{ marginLeft: '10px', marginRight: '10px' }}>
